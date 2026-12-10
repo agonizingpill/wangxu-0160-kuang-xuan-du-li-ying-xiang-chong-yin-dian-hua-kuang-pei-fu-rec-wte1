@@ -40,3 +40,14 @@ python3 -m app call recommend-frame-fit --body '{"fitting": "fit-coast", "finish
 ```
 
 确认数据的在线传播时，查询 `inspect-fitting` 可读取持久化回执。
+
+## 四联照套框
+
+一套四联照占用四只同款框。柜台整箱一箱四只，库房散箱一箱一只，铺底共 260 只、65 套可订；下单逐只记录来源箱，柜台整箱优先，取库房散框按套腾退货位。晚到报损凭原单定位原箱与替补箱，重试不重复占框。
+
+```sh
+python3 -m app call recommend-frame-set --body '{"fitting": "fit-coast", "finish": "oak"}'
+python3 -m app call hold-frame-set --role operator --body '{"fitting": "fit-coast", "profile": "profile-timber", "request": "order-001", "revisions": [1, 1, 1, 1]}'
+```
+
+箱级库存、报损补框、幂等重试与 40 次 ≤3ms 的性能契约见 [四联照套框](docs/frame-sets.md)。

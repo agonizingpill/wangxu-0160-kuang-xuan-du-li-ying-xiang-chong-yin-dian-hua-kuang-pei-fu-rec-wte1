@@ -70,3 +70,19 @@ OPERATIONS['hold-frame-fit'] = (frame_room.issue, TEAM)
 OPERATIONS['inspect-frame-hold'] = (frame_room.inspect_hold, ALL)
 OPERATIONS['release-frame-hold'] = (frame_room.release, TEAM)
 NO_REPLAY = NO_REPLAY | {'hold-frame-fit','inspect-frame-hold','release-frame-hold'}
+
+
+from domain import frame_sets
+OPERATIONS['recommend-frame-set'] = (frame_sets.recommend, ALL)
+OPERATIONS['hold-frame-set'] = (frame_sets.hold_set, TEAM)
+OPERATIONS['inspect-frame-set'] = (frame_sets.inspect_hold, ALL)
+OPERATIONS['release-frame-set'] = (frame_sets.release, TEAM)
+OPERATIONS['frame-damage'] = (frame_sets.report_damage, TEAM)
+OPERATIONS['inspect-frame-damage'] = (frame_sets.inspect_damage, ALL)
+OPERATIONS['history-frame-damage'] = (frame_sets.history_damage, TEAM)
+OPERATIONS['withdraw-frame-damage'] = (frame_sets.withdraw_damage, ADMIN)
+OPERATIONS['list-frame-damage'] = (frame_sets.list_damage, ALL)
+NO_REPLAY = NO_REPLAY | {
+    'recommend-frame-set', 'inspect-frame-set',
+    'inspect-frame-damage', 'history-frame-damage', 'withdraw-frame-damage', 'list-frame-damage',
+}
