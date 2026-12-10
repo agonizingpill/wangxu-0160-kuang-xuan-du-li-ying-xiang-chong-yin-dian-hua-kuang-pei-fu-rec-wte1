@@ -1,0 +1,48 @@
+{
+  "print_runs": {
+    "ref": "print-coast",
+    "order_ref": "CST-082",
+    "actual_width_mm": 200,
+    "actual_height_mm": 300,
+    "coated_surface": "lustre",
+    "measure_station": "尾台尺规"
+  },
+  "protect_zones": {
+    "ref": "zone-coast",
+    "left_bp": 1500,
+    "top_bp": 2000,
+    "right_bp": 8500,
+    "bottom_bp": 8500,
+    "subject": "两人和右下日期",
+    "print_runs": "print-coast"
+  },
+  "frames": {
+    "ref": "profile-timber",
+    "sku": "TIMBER-2030",
+    "visible_width_mm": 192,
+    "visible_height_mm": 282,
+    "bed_width_mm": 198,
+    "bed_height_mm": 292,
+    "finish": "oak",
+    "allow_turn": true,
+    "price_cents": 11900
+  },
+  "stock": {
+    "ref": "stock-timber",
+    "lot_sku": "TIMBER-2030",
+    "bin_code": "B-02",
+    "counted": 3,
+    "damaged": 1,
+    "on_sale": true,
+    "frames": "profile-timber"
+  },
+  "briefs": {
+    "ref": "fit-coast",
+    "margin_mm": 5,
+    "mat_limit_mm": 20,
+    "crop_limit_bp": 1300,
+    "copies": 1,
+    "allow_rotation": true,
+    "protect_zones": "zone-coast"
+  }
+}
